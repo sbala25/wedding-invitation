@@ -1,0 +1,27 @@
+// Colors
+$color-bg: #fffbf7; // Creamy white
+$color-text: #2c2c2c; // Darker gray
+$color-primary: #b91c1c; // Deep Red (Bengali Wedding Theme)
+$color-secondary: #f59e0b; // Marigold Yellow/Gold
+$color-accent: #fecaca; // Light Red/Pink
+$color-white: #ffffff;
+
+// Fonts
+$font-heading: 'Playfair Display', serif;
+$font-body: 'Lato', sans-serif;
+
+// Breakpoints
+$tablet: 768px;
+$desktop: 1024px;
+
+@mixin tablet {
+  @media (min-width: #{$tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$desktop}) {
+    @content;
+  }
+}

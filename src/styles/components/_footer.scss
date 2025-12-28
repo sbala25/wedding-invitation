@@ -1,0 +1,22 @@
+@import '../variables';
+
+.footer {
+    background-color: $color-text;
+    color: #fff;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 5rem;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    p {
+        margin: 0;
+        font-family: $font-body;
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+}

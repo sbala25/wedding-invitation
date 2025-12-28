@@ -1,0 +1,97 @@
+@import '../variables';
+
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: $color-white;
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); // Darkens the background image
+        }
+    }
+
+    .hero-content {
+        z-index: 1;
+        padding: 2rem;
+
+        .subtitle {
+            font-family: $font-body;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .couple-names {
+            font-family: $font-heading;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            color: $color-secondary;
+
+            @include tablet {
+                font-size: 6rem;
+            }
+        }
+
+        .date-location {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            font-family: $font-body;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+
+            .separator {
+                color: $color-primary;
+            }
+        }
+
+        .rsvp-btn {
+            background-color: $color-primary;
+            color: $color-white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        font-size: 2rem;
+        color: $color-white;
+        opacity: 0.8;
+    }
+}

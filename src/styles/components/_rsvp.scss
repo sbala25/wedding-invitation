@@ -1,0 +1,130 @@
+@import '../variables';
+
+.rsvp {
+    padding: 6rem 2rem;
+    background-color: $color-bg;
+    display: flex;
+    justify-content: center;
+
+    .container {
+        width: 100%;
+        max-width: 800px;
+    }
+
+    .rsvp-card {
+        background: $color-white;
+        padding: 3rem 2rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        border: 1px solid lighten($color-primary, 30%);
+
+        h2 {
+            font-size: 3rem;
+            color: $color-primary;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: lighten($color-text, 20%);
+            margin-bottom: 3rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+
+            input[type="text"],
+            input[type="email"],
+            select {
+                width: 100%;
+                padding: 1rem;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-family: $font-body;
+                font-size: 1rem;
+                transition: border-color 0.3s;
+
+                &:focus {
+                    outline: none;
+                    border-color: $color-primary;
+                }
+            }
+
+            .form-row {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+
+                @include tablet {
+                    flex-direction: row;
+                    gap: 2rem;
+                }
+            }
+
+            .form-group {
+                flex: 1;
+                text-align: left;
+
+                label {
+                    display: block;
+                    margin-bottom: 0.5rem;
+                    font-weight: 700;
+                    color: $color-text;
+                }
+            }
+
+            .radio-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                justify-content: center;
+
+                label {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-weight: 400;
+                    cursor: pointer;
+                }
+
+                input[type="radio"] {
+                    accent-color: $color-primary;
+                    width: 1.2rem;
+                    height: 1.2rem;
+                }
+            }
+
+            button {
+                background-color: $color-primary;
+                color: $color-white;
+                border: none;
+                padding: 1.2rem;
+                font-size: 1.1rem;
+                border-radius: 8px;
+                font-weight: 700;
+                text-transform: uppercase;
+                margin-top: 1rem;
+                box-shadow: 0 4px 15px rgba(212, 163, 115, 0.4);
+
+                &:hover {
+                    background-color: darken($color-primary, 5%);
+                }
+            }
+        }
+
+        .success-message {
+            h3 {
+                font-size: 2.5rem;
+                color: $color-secondary;
+                margin-bottom: 1rem;
+                font-family: $font-heading;
+            }
+
+            p {
+                font-size: 1.2rem;
+            }
+        }
+    }
+}

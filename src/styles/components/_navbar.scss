@@ -1,0 +1,146 @@
+@import '../variables';
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: all 0.3s ease;
+    color: $color-white;
+
+    &.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1rem 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        color: $color-text;
+
+        .logo {
+            color: $color-text;
+        }
+
+        .desktop-menu button {
+            color: $color-text;
+
+            &:hover {
+                color: $color-primary;
+            }
+
+            &.rsvp-link {
+                background-color: $color-primary;
+                color: $color-white;
+            }
+        }
+
+        .mobile-toggle span {
+            background-color: $color-text;
+        }
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-family: $font-heading;
+        font-size: 1.8rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .desktop-menu {
+        display: none;
+
+        @include desktop {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: $color-white;
+            font-weight: 400;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            &:hover {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            &.rsvp-link {
+                background-color: $color-white;
+                color: $color-text;
+                padding: 0.5rem 1.5rem;
+                border-radius: 50px;
+
+                &:hover {
+                    background-color: $color-primary;
+                    color: $color-white;
+                }
+            }
+        }
+    }
+
+    .mobile-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+
+        @include desktop {
+            display: none;
+        }
+
+        span {
+            width: 30px;
+            height: 2px;
+            background-color: $color-white;
+            transition: all 0.3s;
+
+            &.open:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            &.open:nth-child(2) {
+                opacity: 0;
+            }
+
+            &.open:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+        }
+    }
+
+    .mobile-menu {
+        background: $color-white;
+        color: $color-text;
+        overflow: hidden;
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: none;
+            border: none;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            font-family: $font-body;
+            font-size: 1.1rem;
+
+            &:hover {
+                background-color: $color-bg;
+                color: $color-primary;
+            }
+        }
+    }
+}
